@@ -67,8 +67,9 @@ namespace GymSystem.Migrations
                         {
                             b1.IsRequired();
 
-                            b1.Property<int>("BuildingNumber")
-                                .HasColumnType("int");
+                            b1.Property<string>("BuildingNumber")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
 
                             b1.Property<string>("City")
                                 .IsRequired()
@@ -261,8 +262,9 @@ namespace GymSystem.Migrations
                         {
                             b1.IsRequired();
 
-                            b1.Property<int>("BuildingNumber")
-                                .HasColumnType("int");
+                            b1.Property<string>("BuildingNumber")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
 
                             b1.Property<string>("City")
                                 .IsRequired()

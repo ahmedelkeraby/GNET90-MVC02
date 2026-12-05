@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace GymSystem.ViewModels
+namespace GymSystem.ViewModels.PlanView
 {
     public class UpdatedPlanViewModel
     {
