@@ -8,6 +8,9 @@ namespace GymSystem.ViewModels.MemberView
 {
     public class CreateMemberViewModel
     {
+        [Required(ErrorMessage = "Photo is required")]
+        [Display(Name ="Profile Photo")]
+        public IFormFile PhotoFile { get; set; }
         [Required(ErrorMessage = "Name is required")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 3 and 50 characters")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contain letters and spaces")]

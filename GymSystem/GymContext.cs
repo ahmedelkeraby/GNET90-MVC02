@@ -10,6 +10,7 @@ namespace GymSystem
 
         public GymContext(DbContextOptions<GymContext> options) : base(options)
         {
+           
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -17,10 +18,7 @@ namespace GymSystem
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 
-        internal async Task<int> SaveChanges(CancellationToken ct)
-        {
-            throw new NotImplementedException();
-        }
+        
 
         public DbSet<Member> Members => Set<Member>();
         public DbSet<Trainer> Trainers => Set<Trainer>();

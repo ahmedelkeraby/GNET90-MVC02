@@ -6,32 +6,16 @@ using System.Linq.Expressions;
 
 namespace GymSystem.Repositories.Classes
 {
-    public class MemberRepository : IMemberRepository
+    public class MemberRepository : GenericRepository<Member>, IMemberRepository
     {
         private readonly GymContext _dbcontext;
 
-        public MemberRepository(GymContext dbcontext)
+        public MemberRepository(GymContext dbcontext) : base (dbcontext) 
         {
             _dbcontext = dbcontext;
         }
 
-        public async Task<int> AddAsync(Member member, CancellationToken ct = default)
-        {
-            _dbcontext.Members.Add(member);
-            return await _dbcontext.SaveChangesAsync(ct);
-
-        }
-
-        public async Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
-        {
-            return await _dbcontext.Members.AnyAsync(predicate, ct);
-        }
-
-        public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
-        {
-            return await _dbcontext.Members.AsNoTracking().ToListAsync(ct);
-        }
-
+        
         public async Task<Member?> GetMemberWithMemberShipAsync(int id, CancellationToken ct = default)
         {
             return await _dbcontext.Members.AsNoTracking()
@@ -42,6 +26,11 @@ namespace GymSystem.Repositories.Classes
                                            .FirstOrDefaultAsync(M => M.Id == id, ct);
         }
 
-        
+        public async Task<string?> GetPhoto(int id, CancellationToken ct = default)
+        {
+            return await _dbcontext.Members.AsNoTracking()
+                    .Where(M => M.Id == id)
+                    .Select(M => M.Photo).FirstOrDefaultAsync(ct);
+        }
     }
 }

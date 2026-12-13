@@ -1,0 +1,37 @@
+﻿using GymSystem.Enums;
+using System.ComponentModel.DataAnnotations;
+
+namespace GymSystem.ViewModels.TrainerView
+{
+    public class EditTrainerViewModel
+    {
+
+        public string Name { get; set; } = default!;
+        [Required(ErrorMessage = "Email is required")]
+        [StringLength(100, MinimumLength = 5, ErrorMessage = "Email must be between 5 and 100 characters")]
+        [EmailAddress(ErrorMessage = "Invalid email format")]
+        [DataType(DataType.EmailAddress)]
+        public string Email { get; set; } = default!;
+        [Required(ErrorMessage = "Phone is required")]
+        [Phone(ErrorMessage = "Invalid phone format")]
+        [DataType(DataType.PhoneNumber)]
+        [RegularExpression(@"^(010||011||012||015)\d{8}$", ErrorMessage = "Invalid phone format")]
+        public string Phone { get; set; } = default!;
+        
+        [Required(ErrorMessage = "Building number is required")]
+        [Range(1, 9000, ErrorMessage = "Building number must be between 1 and 9000")]
+        [Display(Name = "Building Number")]
+        public string BuildingNumber { get; set; } = default!;
+        [Required(ErrorMessage = "City is required")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "City must be between 2 and 50 characters")]
+        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "City can only contain letters, numbers, and spaces")]
+        public string City { get; set; } = default!;
+        [Required(ErrorMessage = "Street is required")]
+        [StringLength(50, MinimumLength = 2, ErrorMessage = "Street must be between 2 and 50 characters")]
+        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Street can only contain letters, numbers, and spaces")]
+        public string Street { get; set; } = default!;
+
+        public string Specialties { get; set; } = default!;
+    }
+}
+

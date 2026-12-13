@@ -1,4 +1,5 @@
-﻿using GymSystem.Repositories.Interfaces;
+﻿using AutoMapper;
+using GymSystem.Repositories.Interfaces;
 using GymSystem.Services.Interfaces;
 using GymSystem.ViewModels.PlanView;
 using Microsoft.AspNetCore.Mvc;
@@ -8,27 +9,21 @@ namespace GymSystem.Services.Classes
 {
     public class PlanService : IPlanServices
     {
-        private readonly IPlanRespository _PlanRepo;
-        private readonly IMemberShipRepostory _memberShipRepo;
-        public PlanService(IPlanRespository planRepo, IMemberShipRepostory MemberShipRepo)
+        private readonly IPlanRepository _PlanRepo;
+        private readonly IMemberShipRepository _memberShipRepo;
+        private readonly IMapper _mapper;
+
+        public PlanService(IPlanRepository planRepo, IMemberShipRepository MemberShipRepo,
+            IMapper mapper)
         {
             _PlanRepo = planRepo;
             _memberShipRepo = MemberShipRepo;
+            _mapper = mapper;
         }
         public async Task<IEnumerable<PlanViewModel>> GetAllPlanAsync(CancellationToken ct = default)
         {
-            var plans = await _PlanRepo.GetAllAsync(ct);
-            var planViewModel = plans.Select(P => new PlanViewModel()
-            {
-                Id = P.Id,
-                Name = P.Name,
-                Description = P.Description,
-                Price = P.Price,
-                DurationDays = P.DurationDays,
-                IsActive = P.IsActive
-
-            });
-            return planViewModel;
+            var plans = await _PlanRepo.GetAllAsync(null, ct);
+            return _mapper.Map<IEnumerable<PlanViewModel>>(plans);
         }
         public async Task<UpdatedPlanViewModel?> GetPlanToUpdateAsync(int id, CancellationToken ct = default)
         {

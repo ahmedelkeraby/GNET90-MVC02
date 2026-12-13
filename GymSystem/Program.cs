@@ -6,14 +6,15 @@ using GymSystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using GymSystem.DataSeeding;
+
 
 namespace GymSystem
 {
     public class Program
     {
-        #region 1
-        #endregion
-        public static void Main(string[] args)
+       
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -30,11 +31,17 @@ namespace GymSystem
             }
 
             );
-            builder.Services.AddScoped<IPlanRespository, PlanRespository>();
-            builder.Services.AddScoped<IMemberShipRepostory, MemberShipRespository>();
+            builder.Services.AddScoped<IPlanRepository, PlanRespository>();
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IPlanServices, PlanService>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberServices, MemberService>();
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IMembershipServices, MemberShipServices>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<IAttachmentServices, AttachmentServices>();
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MappingProfile());
@@ -47,7 +54,7 @@ namespace GymSystem
 
 
             var app = builder.Build();
-
+            await app.MigrateAndSeedingAsync();
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
