@@ -3,7 +3,7 @@ using System.Linq.Expressions;
 
 namespace GymSystem.Repositories.Interfaces
 {
-    public interface IPlanRepository
+    public interface IPlanRepository : IGenericRepository<Plan>
     {
         Task<IEnumerable<Plan>> GetAllAsync(Expression<Func<Plan ,bool>>? predicate, CancellationToken ct = default);
         

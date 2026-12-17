@@ -11,7 +11,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+    <link rel="stylesheet" href="~/css/Auth.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/route.css" asp-append-version="true" />
     <!-- BACKEND: assets/ folder -->
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons/font/bootstrap-icons.min.css" />
     <!-- BACKEND: assets/ folder -->
@@ -73,7 +74,22 @@
                 <div class="topbar-right">
                     <!-- BACKEND: Today's date With Format dddd, d MMM yyyy -->
                     <span class="date-chip"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dddd, d MMM yyyy")</span>
-                </div>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="user-chip">
+                            <span class="avatar-txt">@(User.Identity.Name![..1].ToUpper())</span>
+                            <span class="who">
+                                <b>@User.Identity.Name</b>
+                                <small>@(User.IsInRole("SuperAdmin") ? "Super admin" : "Admin")</small>
+                            </span>
+                            @* Logout is a POST form, not a link *@
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                <button type="submit" class="icon-btn danger" title="Logout" aria-label="Logout"><i class="bi bi-box-arrow-right"></i></button>
+                            </form>
+                        </div>
+                    }
+                    
+                    </div>
             </header>
 
     <div class="container">

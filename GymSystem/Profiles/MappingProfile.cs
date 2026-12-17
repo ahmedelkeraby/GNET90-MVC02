@@ -17,10 +17,12 @@ namespace GymSystem.Profiles
             MapMembership();
             MapTrainer();
             MapSession();
+            Plan();
         }
         private void Plan()
         {
-            CreateMap<PlanViewModel, Plan>();
+            CreateMap<PlanViewModel, Plan>().ReverseMap();
+            
 
         }
         private void MapMember()

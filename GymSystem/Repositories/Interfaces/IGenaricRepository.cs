@@ -5,6 +5,7 @@ namespace GymSystem.Repositories.Interfaces
 {
     public interface IGenericRepository<T> where T : BaseEntity
     {
+        public Task<int> CountAsync(Expression<Func<T, bool>>? predicate, CancellationToken ct = default);
         public Task<IEnumerable<T>> GetAllAsync(CancellationToken ct = default);
         Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken ct = default);
         Task<int> AddAsync(T entity, CancellationToken ct = default);

@@ -1,20 +1,21 @@
-﻿using GymSystem.Entites;
+﻿using GymSystem.DataSeeding;
+using GymSystem.Entites;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
 namespace GymSystem
 {
-    public class GymContext : DbContext 
+    public class GymContext : IdentityDbContext<ApplicationUser>
     {
-       
-
-        public GymContext(DbContextOptions<GymContext> options) : base(options)
+        public GymContext(DbContextOptions<GymContext> options)
+            : base(options)
         {
-           
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 

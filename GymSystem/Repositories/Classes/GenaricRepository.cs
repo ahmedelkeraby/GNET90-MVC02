@@ -29,6 +29,12 @@ namespace GymSystem.Repositories.Classes
             return await _dbcontext.Set<T>().AnyAsync(predicate, ct);
         }
 
+        public async Task<int> CountAsync(Expression<Func<T, bool>>? predicate, CancellationToken ct = default)
+        {
+            return predicate is null ? await _dbcontext.Set<T>().CountAsync(ct)
+                   : await _dbcontext.Set<T>().CountAsync(predicate, ct);
+        }
+
         public async Task<int> DeleteAsync(T entity, CancellationToken ct = default)
         {
             _dbcontext.Set<T>().Remove(entity);
